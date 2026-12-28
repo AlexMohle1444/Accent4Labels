@@ -607,7 +607,7 @@
       </div>
       <div class="checkbox-row">
         <input type="checkbox" id="dropship">
-        <label for="dropship">Dropshipping — hide our logo &amp; contact info</label>
+        <label for="dropship">Dropshipping — hide our logo &amp; contact info on the labels</label>
       </div>
       <div id="items"></div>
       <button type="button" class="add-item-btn" id="addItemBtn">+ Add Another Item</button>
@@ -742,9 +742,9 @@
       for (let i = p.items.length; i < TOTAL_ROWS; i++) {
         rows += '<tr class="pt-blank"><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>';
       }
-      // Dropshipping hides our logo and contact info here too.
-      const logo = p.dropship ? '' : `<img class="packing-logo-img" src="${LOGO_URI}" alt="Accent Printing &amp; Design">`;
-      const address = p.dropship ? '' : `<div class="packing-address">${p.contact.split('|').map(l => `<div>${escapeHtml(l.trim())}</div>`).join('')}</div>`;
+      // Our logo and contact info always show here; dropshipping only affects the labels.
+      const logo = `<img class="packing-logo-img" src="${LOGO_URI}" alt="Accent Printing &amp; Design">`;
+      const address = `<div class="packing-address">${p.contact.split('|').map(l => `<div>${escapeHtml(l.trim())}</div>`).join('')}</div>`;
       return `<div class="packing-inner">
         <div class="packing-header">${logo}<div class="packing-title-block"><div class="packing-title">packing list</div>${address}</div></div>
         <div class="packing-info">
@@ -994,7 +994,7 @@
         const page = document.createElement('div');
         page.className = 'sheet packing-page';
         page.innerHTML = packingListHtml({
-          contact, dropship, company: cust,
+          contact, company: cust,
           items: packingItems(boxes)
         });
         frame.appendChild(page);
